@@ -1,0 +1,36 @@
+/* Bilder phase2: Rohsignal, Skala, Spektrum, Eingangsprüfung, Pfeil aus der Kurve. */
+.rotor-hof { pointer-events: none; }
+.hof { fill: var(--farbe-akzent); fill-opacity: 0.12; stroke: var(--farbe-akzent); stroke-width: 3; stroke-dasharray: 8 6; }
+.hervor .beschriftung { font-weight: 700; fill: var(--farbe-akzent); }
+
+.p2-signal { width: min(100%, 700px); display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+.p2-signal .p2-wahl { align-self: center; }
+.p2-signal .instrument { width: 100%; }
+.p2-legende { margin: 0; font-size: var(--s-2); color: var(--farbe-blass); }
+.p2-titel { margin: 0 0 4px; font-size: var(--s-3); font-weight: 600; color: var(--farbe-blass); }
+.p2-skala, .p2-spektrum, .p2-pfeil { margin: 0; width: min(100%, 700px); }
+.p2-bereich-name { font: 600 var(--s-2) var(--schrift); fill: var(--farbe-text); }
+.p2-marke.lager-a, .p2-marke-text.lager-a { fill: var(--farbe-a); }
+.p2-marke.lager-b, .p2-marke-text.lager-b { fill: var(--farbe-b); }
+.p2-marke-text { font: 600 var(--s-3) var(--schrift-zahl); }
+.p2-geist { fill: none; stroke: var(--farbe-a); stroke-width: 1.2; }
+.p2-dreh-hof { fill: var(--farbe-akzent); fill-opacity: 0.1; stroke: var(--farbe-akzent); stroke-dasharray: 4 3; }
+.p2-dreh-text { font: 600 var(--s-3) var(--schrift); fill: var(--farbe-akzent); }
+.p2-anteil { font: 700 var(--s-4) var(--schrift-zahl); fill: var(--farbe-akzent); }
+.p2-pruefung { width: min(100%, 640px); }
+.p2-pruef-titel { margin: 0 0 10px; font-size: var(--s-6); }
+.p2-haken { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: var(--s-5); }
+.p2-haken .haken { padding-left: 28px; }
+.p2-haken .haken.ok::before, .p2-haken .haken.nein::before { font-size: var(--s-6); left: 2px; top: -2px; }
+.p2-roh-blass { fill: none; stroke: var(--farbe-blass); stroke-width: 1; opacity: 0.45; }
+.p2-glatt { stroke-width: var(--strich); }
+.p2-spitze { fill: var(--farbe-text); }
+.p2-mass { stroke: var(--farbe-text); stroke-width: 1.5; }
+.p2-mass-text { font: 600 var(--s-3) var(--schrift); fill: var(--farbe-text); }
+.p2-faden { stroke: var(--farbe-blass); stroke-width: 1; stroke-dasharray: 4 3; }
+.p2-punkt { fill: var(--farbe-a); }
+.p2-pfeil-linie { stroke: var(--farbe-a); stroke-width: var(--strich); stroke-linecap: round; }
+.p2-pfeil-text { font: 700 var(--s-2) var(--schrift-zahl); fill: var(--farbe-a); }
+.p2-eff { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 2px; font-size: var(--s-2); }
+.p2-pfeil-name { font: 600 var(--s-2) var(--schrift); fill: var(--farbe-a); }
+.instrument-titel.lager-a { color: var(--farbe-a); font-weight: 650; } .instrument-titel.lager-b { color: var(--farbe-b-text); font-weight: 650; }

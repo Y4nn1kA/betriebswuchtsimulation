@@ -1,0 +1,56 @@
+/* Mitte „Bühne“: Problemzeile, ein Bild, Satz, Fuß mit Zurück, Zähler und Hauptknopf. */
+.bereich-buehne { padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; position: relative; min-height: 520px; }
+.buehne-problem { margin: 0; font-size: var(--s-3); color: var(--farbe-blass); }
+.buehne-bild { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 280px; }
+.buehne-bild > svg { max-width: 100%; height: auto; }
+.buehne-satz p { margin: 0 0 4px; font-size: var(--s-5); line-height: 1.45; max-width: 62ch; }
+.buehne-klein { display: flex; gap: 8px; flex-wrap: wrap; }
+.buehne-klein:empty { display: none; }
+.buehne-fuss { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--farbe-linie); padding-top: 12px; }
+.buehne-zaehler { flex: 1; text-align: center; font-size: var(--s-2); color: var(--farbe-blass); }
+.knopf-zurueck[hidden] + .buehne-zaehler { padding-left: 0; }
+.platzhalter { font-size: var(--s-6); color: var(--farbe-blass); }
+.durchlauf-leiste { position: static; justify-content: flex-end; flex-wrap: wrap; margin-bottom: 6px; display: flex; gap: 6px; align-items: center; }
+.bereich-buehne[data-modus="start"] { justify-content: center; }
+.startfeld { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 32px 8px; max-width: 560px; }
+.start-titel { margin: 0; font-size: var(--s-7); font-weight: 650; letter-spacing: -0.01em; }
+.start-satz { margin: 0; font-size: var(--s-5); color: var(--farbe-blass); }
+.start-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 8px; }
+.knopf-start { padding: 14px 18px; font-size: var(--s-4); }
+.knopf-start:first-child { background: var(--farbe-akzent); border-color: var(--farbe-akzent); color: #fff; }
+.knopf-start:first-child:hover { color: #fff; filter: brightness(1.1); }
+@media (max-width: 760px) {
+  .bereich-buehne { min-height: 0; padding: 12px; }
+  .start-knoepfe { grid-template-columns: 1fr; }
+  .durchlauf-leiste { position: static; flex-wrap: wrap; }
+}
+body[data-spielt="ja"] .bereich-buehne .knopf-haupt:not(.p6-pdf), body[data-spielt="ja"] .bereich-buehne .buehne-klein { visibility: hidden; }
+/* Handy: Zähler nie umbrechen; wird es zu eng (etwa mit „Lauf beenden“), steht er in einer eigenen Zeile über den Knöpfen */
+.buehne-zaehler { white-space: nowrap; }
+@media (max-width: 500px) {
+  .buehne-fuss { flex-wrap: wrap; }
+  .buehne-fuss:has(.knopf-beenden:not([hidden])) .buehne-zaehler { order: -1; flex-basis: 100%; }
+}
+/* Phasenkopf (Regel 1, Frage 1 A): Band über die ganze Kartenbreite im Phasenton, Phasenname 22 px halbfett */
+.buehne-kopf { margin: -14px -18px 0; padding: 10px 20px; background: var(--ton, var(--farbe-flaeche)); color: var(--ton-text, var(--farbe-text));
+  border-radius: var(--radius) var(--radius) 0 0; display: flex; align-items: center; gap: 12px; }
+.kopf-name { margin: 0; flex: 1; font-size: var(--s-6); font-weight: 600; line-height: 1.2; }
+.kopf-rechts:empty { display: none; }
+.kopf-link { border: 0; background: none; font: 500 var(--s-2) var(--schrift); color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 2px; }
+.kopf-link:focus-visible { outline: 2px solid currentColor; border-radius: 3px; }
+@media (max-width: 760px) { .buehne-kopf { margin: -12px -12px 0; padding: 10px 14px; } }
+/* Stichpunkte wie auf einer Folie (Regel 3) */
+.buehne-punkte { margin: 0; padding: 0 0 0 18px; font-size: var(--s-4); line-height: 1.45; max-width: 62ch; }
+.buehne-punkte:empty { display: none; }
+.buehne-punkte li { margin: 0 0 2px; }
+.buehne-punkte li::marker { color: var(--farbe-blass); }
+/* Rahmen (Regel 2): grau, runde Ecken, Überschrift in der Linie oben links */
+.rahmenfeld { border: 1px solid var(--rahmen-linie); border-radius: var(--radius); padding: 8px 14px 12px; margin: 0; min-width: 0; width: 100%; }
+.rahmenfeld > legend { padding: 0 6px; font-size: var(--s-3); font-weight: 600; color: var(--farbe-text); }
+/* Haken-Zeile je Lager (Regel 4) */
+.haken-zeile { margin: 0; font-size: var(--s-3); font-variant-numeric: tabular-nums; display: flex; gap: 6px; align-items: baseline; }
+.haken-zeichen { font-weight: 700; }
+.haken-text { white-space: nowrap; }   /* Wert bleibt zusammen; auf schmalen Seiten weicht das „?“ in die nächste Zeile */
+.haken-zeile { flex-wrap: wrap; }
+.haken-ja { color: var(--farbe-gut); }
+.haken-nein { color: var(--farbe-warn); }

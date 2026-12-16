@@ -1,0 +1,40 @@
+/* Rechts „Ablauf“: sechs Phasen mit Frage oder Antwort, aktive Phase mit Teilschritten. */
+.bereich-ablauf { padding: 14px 16px; }
+.bereich-ablauf.blass { opacity: 0.55; pointer-events: none; }
+.ablauf-titel { margin: 0 0 10px; font-size: var(--s-3); font-weight: 600; }
+.ablauf, .teilschritte { list-style: none; margin: 0; padding: 0; }
+.phase { position: relative; padding: 0 0 12px 26px; }
+.phase::before { content: ""; position: absolute; left: 4px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--farbe-linie); background: var(--farbe-flaeche); }
+.phase:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 20px; bottom: 0; width: 2px; background: var(--farbe-linie); }
+.phase-fertig::before { background: var(--farbe-blass); border-color: var(--farbe-blass); }
+.phase-aktiv::before { background: var(--farbe-akzent); border-color: var(--farbe-akzent); box-shadow: 0 0 0 3px rgb(29 91 134 / 0.18); }
+.phase-gelb::before { background: var(--flaeche-gelb); border-color: var(--farbe-gelb); }
+.phase-entfaellt { opacity: 0.45; }
+.phase-kopf { display: flex; gap: 6px; font-weight: 600; font-size: var(--s-3); }
+.phase-nr { display: none; }
+.phase-frage { margin: 2px 0 0; font-size: var(--s-2); color: var(--farbe-blass); line-height: 1.35; }
+.phase-frage.antwort { color: var(--farbe-text); font-weight: 500; }
+.phase-gelb .phase-frage { text-decoration: line-through; }
+.phase-gelb { margin: 2px 0 0; font-size: var(--s-1); color: var(--farbe-gelb); font-weight: 600; }
+p.phase-gelb { text-decoration: none; }
+.phase.leuchtet .phase-frage { animation: aufleuchten 1.6s ease-out; }
+@keyframes aufleuchten { 0% { background: rgb(29 91 134 / 0.12); } 100% { background: transparent; } }
+.phase-zeigen { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; }
+.phase-zeigen:hover { background: rgb(29 91 134 / 0.05); }
+.phase-zeigen:focus-visible { outline: 2px solid var(--farbe-akzent); }
+.teilschritte { margin-top: 6px; }
+.teil-knopf { display: block; width: 100%; text-align: left; border: 0; background: none; font: var(--s-2) var(--schrift); padding: 2px 0 2px 16px;
+  color: var(--farbe-blass); position: relative; cursor: pointer; }
+.teil-knopf:disabled { cursor: default; }
+.teil-knopf[data-status="fertig"]::before { content: "✓"; position: absolute; left: 0; color: var(--farbe-blass); font-weight: 700; }
+.teil-knopf[data-status="aktiv"] { color: var(--farbe-text); font-weight: 600; }
+.teil-knopf[data-status="aktiv"]::before { content: "›"; position: absolute; left: 3px; color: var(--farbe-akzent); font-weight: 700; }
+.teil-knopf[data-status="gelb"] { color: var(--farbe-gelb); }
+.teil-knopf:focus-visible { outline: 2px solid var(--farbe-akzent); }
+/* Phasenton im Ablauf (Frage 1 A): nur die aktive Phase trägt ihren Ton als Fläche hinter Name und Antwort; Punkte sonst grau */
+.phase-aktiv > .phase-kopf, .phase-aktiv > .phase-frage { background: var(--ton); color: var(--ton-text); padding-left: 8px; padding-right: 8px; margin-left: -8px; }
+.phase-aktiv > .phase-kopf { border-radius: 6px 6px 0 0; padding-top: 3px; }
+.phase-aktiv > .phase-frage { border-radius: 0 0 6px 6px; padding-bottom: 4px; margin-top: 0; padding-top: 2px; }
+.phase-aktiv > .phase-frage.antwort { color: var(--ton-text); }
+.phase-aktiv::before { background: var(--ton); border-color: var(--farbe-akzent); box-shadow: none; }
+.phase-fertig::before { background: var(--farbe-linie); border-color: var(--farbe-blass); }

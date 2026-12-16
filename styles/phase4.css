@@ -1,0 +1,21 @@
+/* Phase 4 (Ausgleich) und 5 (Kontrolllauf). */
+.p4-berechnen { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: center; align-items: center; width: 100%; }
+.p4-scheibe { width: 200px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.p4-scheibe.gross { width: min(100%, 280px); }
+.p4-scheibe .rotor-vorn { width: 100%; height: auto; display: block; }
+.p4-scheiben { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: center; width: 100%; }
+.p4-gewicht { margin: 0; font-size: var(--s-3); font-weight: 600; text-align: center; }
+.p4-ergebnis { list-style: none; margin: 0; padding: 0; font-size: var(--s-3); font-weight: 600; text-align: center; }
+.p4-rechenweg { align-self: stretch; font-size: var(--s-2); }
+.p4-rechenweg summary { cursor: pointer; color: var(--farbe-akzent); }
+.p4-rw { margin: 3px 0; font-family: var(--schrift-zahl); font-size: var(--s-1); color: var(--farbe-blass); overflow-wrap: anywhere; }
+.p4-setzen { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: center; align-items: flex-start; width: 100%; }
+.p4-werk { flex: 1 1 100%; min-width: 0; }
+.p4-werk .werk-scheibe { flex-basis: 320px; }
+.p4-karte { border: 1px solid var(--farbe-linie); border-left: 4px solid var(--farbe-akzent); border-radius: var(--radius); background: #fff; padding: 12px 16px; box-shadow: var(--schatten); }
+.p4-karte p { margin: 0; }
+.p4-karte-titel { font-size: var(--s-1); font-weight: 600; color: var(--farbe-blass); text-transform: uppercase; letter-spacing: 0.04em; }
+.p4-karte-soll { font-size: var(--s-5); font-weight: 600; margin: 4px 0 6px !important; font-variant-numeric: tabular-nums; }
+.p4-karte-teile { list-style: none; margin: 0; padding: 0; font-size: var(--s-4); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.p4-restzeile { margin: 0; font-size: var(--s-2); color: var(--farbe-blass); }
+.p4-karte-hinweis { font-size: var(--s-2); color: var(--farbe-text); margin: 4px 0 0 !important; }

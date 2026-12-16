@@ -1,0 +1,68 @@
+/* Gestaltung: alle Farben, Abstände und Schriften an einer Stelle. */
+:root {
+  /* Werkstatt: kühles Grau, Messgeräteblau, Sensorfarben A und B */
+  --farbe-grund: #e6e9ec;
+  --farbe-flaeche: #f8f9fa;
+  --farbe-text: #1a2329;
+  --farbe-blass: #5b6670;
+  --farbe-linie: #c7ced4;
+  --farbe-akzent: #1d5b86;
+  /* Lager A und B: zwei gedeckte, gut unterscheidbare Töne, überall dieselben; hell = Wirkung; alt = frühere Läufe */
+  --farbe-a: #2b7389;
+  --farbe-b: #b0712a;
+  --farbe-a-hell: #8fbccb;
+  --farbe-b-hell: #ddb886;
+  --farbe-b-text: #8f5a1f;   /* Lager B als Schrift: dunkler, damit der Kontrast reicht */
+  --farbe-alt: #a3abb2;
+  --farbe-gut: #2f7a46;
+  --farbe-warn: #a8321f;
+
+  /* Werkstoffe der Zeichnung */
+  --metall-hell: #f1f3f5;
+  --metall-mitte: #b7bfc6;
+  --metall-dunkel: #6b747c;
+  --guss-hell: #6f8494;
+  --guss-dunkel: #3b4a56;
+  --motor-hell: #5d7f99;
+  --motor-mitte: #3f6380;
+  --motor-dunkel: #26405a;
+  --fundament: #b9c0c5;
+  --kabel: #23282c;
+  --reflex: #e9eef2;
+  --loch: #2a3035;
+
+  --schrift: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --schrift-zahl: ui-monospace, "SF Mono", Menlo, monospace;
+  --abstand: 16px;
+  --radius: 8px;
+  --schatten: 0 1px 2px rgb(26 35 41 / 0.06), 0 2px 8px rgb(26 35 41 / 0.04);
+  /* Schriftgrößen-Reihe */
+  --s-1: 12px; --s-2: 13px; --s-3: 14px; --s-4: 16px; --s-5: 18px; --s-6: 22px; --s-7: 28px;
+  /* Strichstärken: Hauptpfeil 2 px, Hilfslinie 1,5 px */
+  --strich: 2px; --strich-hilfe: 1.5px;
+  --breite-ablauf: 260px;
+  --breite-maschine: 300px;
+
+  /* Bereiche der Schwingstärke und Zustände im Ablauf */
+  --bereich-gut: #d5e6d9;
+  --bereich-zulaessig: #e5e9cf;
+  --bereich-eingeschraenkt: #f0e0c4;
+  --bereich-unzulaessig: #eccbc3;
+  --farbe-gelb: #8a6a00;
+  --flaeche-gelb: #fbf1cf;
+  --farbe-ziel: #2f7a46;
+  --farbe-wahr: #a8321f;
+  --farbe-gefunden: #1d5b86;
+
+  /* Phasentöne (Rückmeldung 15.12. nachmittags, Regel 1): eine Abstufung in Blau, die letzten zwei mit weißer Schrift */
+  --ton-einrichten: #dde8f0; --ton-ausgang: #c5d9e7; --ton-probe: #a9c6dc;
+  --ton-ausgleich: #88b0cd; --ton-kontrolle: #3f6f96; --ton-abschluss: #1d5b86;
+  --rahmen-linie: #c7ced4;
+}
+/* Ton und Schrift je Phase: jedes Element mit data-phase bekommt --ton und --ton-text */
+[data-phase="einrichten"] { --ton: var(--ton-einrichten); --ton-text: var(--farbe-text); }
+[data-phase="ausgang"] { --ton: var(--ton-ausgang); --ton-text: var(--farbe-text); }
+[data-phase="probe"] { --ton: var(--ton-probe); --ton-text: var(--farbe-text); }
+[data-phase="ausgleich"] { --ton: var(--ton-ausgleich); --ton-text: var(--farbe-text); }
+[data-phase="kontrolle"] { --ton: var(--ton-kontrolle); --ton-text: #fff; }
+[data-phase="abschluss"] { --ton: var(--ton-abschluss); --ton-text: #fff; }

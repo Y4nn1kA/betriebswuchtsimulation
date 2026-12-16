@@ -1,0 +1,45 @@
+// Texte der Phase 4 (Ausgleich) und 5 (Kontrolllauf), Drehbuch Abschnitt 5. DE und EN.
+import { ergaenze } from './texte.js';
+
+ergaenze({
+  'p4.rechenweg': 'Rechenweg',
+  'p4.rw.formel': 'Wirkung je g·mm: α = (A₁ − A₀) / T. Ausgleich U aus α · U = −A₀. Alle Größen sind Pfeile mit Betrag und Winkel.',
+  'p4.rw.alpha': 'α({s}, Ebene {e}) = {b} mm/s je g·mm bei {w}°',
+  'p4.rw.u': 'U(Ebene {e}) = {b} g·mm bei {w}° = {g} g bei Radius {r} mm',
+  'p4.rw.probe': 'Probemasse Ebene {e}: T = {b} g·mm bei {w}°; A₀({s}) = {a} mm/s bei {aw}°',
+  'p4.rw.rest': 'Erwarteter Rest an {s}: {b} mm/s',
+  'p4.setzen': 'Gewichte nach der Rechner-Karte setzen. Die festen Stufen treffen das Soll selten genau.',
+  'p4.setzen.korrektur': 'Die Gewichte bleiben stecken. Nur die Restkorrektur kommt dazu.',
+  'p4.karte.titel': 'Rechner', 'p4.karte.korrektur': 'Rechner · Restkorrektur', 'p4.karte.soll': 'Soll {g} g bei {w}°', 'p4.karte.dazu': 'dazu {g} g bei {w}°',
+  'p4.karte.teil': '→ {g} g in Loch {loch}', 'p4.fehlt': 'Ebene {e} hat noch keine Gewichte.', 'p4.karte.neu': 'Rechner · neu setzen',
+  'p4.karte.umbau': 'Dazu ist kein Platz mehr. Alle Gewichte dieser Scheibe heraus, dann so setzen:', 'p4.knopf.zumSetzen': 'Gewichte setzen',
+  'p4.ziel': 'Ziel G {G}',
+  'p4.anfahren': 'Anfahren und messen',
+  'p4.urteil.nicht': 'Noch nicht im Ziel: {rest} g·mm, erlaubt {erlaubt} g·mm. Ein Korrekturlauf gleicht den Rest aus.',
+  'p4.urteil.zuViele': 'Nach 6 Korrekturläufen noch nicht im Ziel: {rest} g·mm, erlaubt {erlaubt} g·mm. Die Musterlösung zeigt den Weg.',
+  'p4.setzen.kurz': 'Gewichte nach der Rechner-Karte setzen.',
+  'p4.urteil.schlechter': 'Die Messung weicht deutlich von der Erwartung ab. Nicht weiterwuchten, Ursache prüfen.',
+  'p4.knopf.abschluss': 'Zum Abschluss', 'p4.knopf.korrektur': 'Korrektur berechnen', 'p4.knopf.muster': 'Musterlösung ansehen',
+}, {
+  'p4.rechenweg': 'Calculation',
+  'p4.rw.formel': 'Effect per g·mm: α = (A₁ − A₀) / T. Correction U from α · U = −A₀. All quantities are arrows with magnitude and angle.',
+  'p4.rw.alpha': 'α({s}, plane {e}) = {b} mm/s per g·mm at {w}°',
+  'p4.rw.u': 'U(plane {e}) = {b} g·mm at {w}° = {g} g at radius {r} mm',
+  'p4.rw.probe': 'Trial mass plane {e}: T = {b} g·mm at {w}°; A₀({s}) = {a} mm/s at {aw}°',
+  'p4.rw.rest': 'Expected remainder at {s}: {b} mm/s',
+  'p4.setzen': 'Place weights as the calculator card says. The fixed steps rarely hit the target exactly.',
+  'p4.setzen.korrektur': 'The weights stay in. Only the remaining correction is added.',
+  'p4.karte.titel': 'Calculator', 'p4.karte.korrektur': 'Calculator · remaining correction', 'p4.karte.soll': 'Target {g} g at {w}°', 'p4.karte.dazu': 'add {g} g at {w}°',
+  'p4.karte.teil': '→ {g} g in hole {loch}', 'p4.fehlt': 'Plane {e} has no weights yet.', 'p4.karte.neu': 'Calculator · place anew',
+  'p4.karte.umbau': 'There is no room left. Take all weights off this disc, then place:', 'p4.knopf.zumSetzen': 'Place weights',
+  'p4.ziel': 'Target G {G}',
+  'p4.anfahren': 'Start and measure',
+  'p4.urteil.nicht': 'Not on target yet: {rest} g·mm, allowed {erlaubt} g·mm. A correction run removes the rest.',
+  'p4.urteil.zuViele': 'Not on target after 6 correction runs: {rest} g·mm, allowed {erlaubt} g·mm. The model solution shows the way.',
+  'p4.setzen.kurz': 'Place weights as the calculator card says.',
+  'p4.urteil.schlechter': 'The measurement clearly differs from the expectation. Stop balancing and check the cause.',
+  'p4.knopf.abschluss': 'To the summary', 'p4.knopf.korrektur': 'Calculate correction', 'p4.knopf.muster': 'View model solution',
+});
+
+ergaenze({ 'p4.fehler': 'Das ist gerade nicht möglich.', 'p4.leer': 'Noch nichts gesetzt.' },
+  { 'p4.fehler': 'That is not possible right now.', 'p4.leer': 'Nothing placed yet.' });

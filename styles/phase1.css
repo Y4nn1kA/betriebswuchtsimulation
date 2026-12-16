@@ -1,0 +1,130 @@
+/* Bilder phase1: Auftragskarte, Rotor zum Ziehen, Betrieb und Ziel, Unwucht. */
+.p1-rotor { width: 100%; }
+.p1-rotor-fest .rotor-seite { pointer-events: none; }
+.p1-rotor-fest .griff { display: none; }
+.p1-rotor-fest .scheibe { cursor: default; }
+.p1-rotor .rotor-seite { max-height: 46vh; }
+.p1-leiste { justify-content: center; flex-wrap: wrap; }
+.p1-leiste .hilfe-knopf { margin-left: 2px; }
+.rotor-frage { font-family: var(--schrift); font-weight: 700; fill: var(--farbe-akzent); stroke: var(--farbe-flaeche); stroke-width: 4; paint-order: stroke; pointer-events: none; }
+
+.p1-auftrag { list-style: none; margin: 0; padding: 18px 22px; width: min(100%, 560px); background: #fff; border: 1px solid var(--farbe-linie);
+  border-left: 6px solid var(--farbe-akzent); border-radius: var(--radius); display: flex; flex-direction: column; gap: 10px; font-size: var(--s-5); }
+.p1-auftrag li { line-height: 1.35; }
+
+.p1-betrieb { width: min(100%, 640px); display: flex; flex-direction: column; gap: 10px; }
+.p1-drehzahl { margin: 0; font-size: var(--s-6); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Drehzahlregler: neutrale Schiene, wählbarer Bereich in der Akzentfarbe, Resonanz und nicht wuchtbar als feine helle Schraffur */
+.p1-regler { position: relative; height: 40px; margin: 0 12px; touch-action: none; cursor: pointer; outline: none; }
+.p1-band { position: absolute; left: -12px; right: -12px; top: 18px; height: 6px; display: flex; border-radius: 3px; overflow: hidden; background: var(--farbe-linie); }
+.p1-stufe { flex: 1; }
+.p1-stufe.art-ok, .p1-farbe.art-ok { background: var(--farbe-akzent); opacity: 0.85; }
+.p1-stufe.art-rot, .p1-farbe.art-rot { background: repeating-linear-gradient(135deg, #d8c3bd 0 2px, #f3ebe8 2px 5px); }
+.p1-stufe.art-grau, .p1-farbe.art-grau { background: repeating-linear-gradient(135deg, #cdd3d8 0 2px, #f1f3f5 2px 5px); }
+.p1-zone { position: absolute; top: 0; transform: translateX(-50%); font-size: var(--s-1); color: var(--farbe-blass); white-space: nowrap; pointer-events: none; }
+.p1-griff { position: absolute; top: 11px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #fff;
+  border: 2px solid var(--farbe-akzent); box-shadow: 0 1px 3px rgb(26 35 41 / 0.2); }
+.p1-regler[data-art="rot"] .p1-griff, .p1-regler[data-art="grau"] .p1-griff { border-color: var(--farbe-blass); }
+.p1-regler:focus-visible .p1-griff { outline: 2px solid var(--farbe-akzent); outline-offset: 2px; }
+.p1-achse { position: relative; height: 16px; margin: -4px 12px 0; font-size: var(--s-1); color: var(--farbe-blass); font-variant-numeric: tabular-nums; }
+.p1-achse span { position: absolute; transform: translateX(-50%); }
+.p1-legende { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; font-size: var(--s-2); }
+.p1-legende li { display: inline-flex; align-items: center; gap: 6px; }
+.p1-farbe { width: 18px; height: 8px; border-radius: 3px; }
+.p1-legende-text:empty { display: none; }
+.p1-guete { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.p1-titel { margin: 0; font-size: var(--s-3); font-weight: 600; color: var(--farbe-blass); }
+.p1-gueten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.p1-guete-knopf { font: 500 var(--s-3) var(--schrift); padding: 8px 10px; border-radius: var(--radius); border: 1px solid var(--farbe-linie); background: var(--farbe-flaeche);
+  color: var(--farbe-text); cursor: pointer; text-align: left; }
+.p1-guete-knopf[aria-pressed="true"] { border-color: var(--farbe-akzent); background: #fff; box-shadow: inset 0 0 0 1px var(--farbe-akzent); font-weight: 600; }
+.p1-guete-knopf:focus-visible { outline: 2px solid var(--farbe-akzent); outline-offset: 2px; }
+.p1-rest { margin: 0; font-size: var(--s-3); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .p1-gueten { grid-template-columns: 1fr; } .p1-auftrag { font-size: var(--s-4); } }
+.greif-flaeche { fill: transparent; }
+.p1-rotor-fest .greif-flaeche { display: none; }
+
+
+
+/* Stufe 2: Schalter, Meine Rotoren, eigene Unwucht, eigene Güte */
+.p1-schalter { margin: 8px 0; }
+.p1-meine { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--farbe-linie); display: grid; gap: 6px; }
+.p1-meine .p1-titel { margin: 0; }
+.p1-meine-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.p1-meine-liste li { display: flex; gap: 2px; }
+.p1-meine-leer { color: var(--farbe-blass); font-size: var(--s-2); }
+.p1-meine-zeile { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.p1-meine-name { font: inherit; font-size: var(--s-3); padding: 4px 8px; min-width: 0; width: 12em; max-width: 100%; }
+.p1-meine-meldung { margin: 0; font-size: var(--s-2); min-height: 1em; }
+.p1-meine-meldung[data-fehler="true"] { color: var(--farbe-text); font-weight: 600; }
+.p1-eigen { display: flex; flex-wrap: wrap; gap: 16px; }
+.p1-eigen-scheibe { display: grid; gap: 4px; justify-items: start; align-content: start; }
+.p1-eigen-scheibe .p1-titel { margin: 0; }
+.p1-eigen-bild { width: 140px; height: 140px; touch-action: none; cursor: crosshair; }
+.p1-eigen-kreis { fill: var(--farbe-flaeche, #eef1f3); stroke: var(--farbe-linie); stroke-width: 1.5; }
+.p1-eigen-marke { stroke: var(--farbe-text); stroke-width: 2; }
+.p1-eigen-pfeil { stroke: var(--farbe-a); stroke-width: var(--strich); }
+.p1-eigen-griff { fill: var(--farbe-a); }
+.p1-eigen-felder { display: flex; flex-wrap: wrap; gap: 8px; }
+.p1-eigen-feld { display: grid; gap: 2px; font-size: var(--s-2); }
+.p1-eigen-feld input { font: inherit; font-size: var(--s-3); width: 6em; padding: 4px 6px; }
+.p1-eigen-grenze { margin: 0; font-size: var(--s-2); color: var(--farbe-blass); }
+.p1-eigen-eingabe { display: inline-flex; align-items: center; border: 1px solid var(--farbe-linie); border-radius: 6px; background: var(--farbe-karte, #fff); padding-right: 8px; }
+.p1-eigen-eingabe input { border: 0; outline: none; background: transparent; width: 5em; text-align: right; font-variant-numeric: tabular-nums; }
+.p1-eigen-eingabe:focus-within { border-color: var(--farbe-a); box-shadow: 0 0 0 2px var(--farbe-a-hell); }
+.p1-eigen-einheit { color: var(--farbe-blass); font-size: var(--s-2); }
+.p1-eigen-eingabe:has(input.begrenzt) { border-color: var(--farbe-b); animation: p1-begrenzt 0.6s ease-out; }
+@keyframes p1-begrenzt { from { box-shadow: 0 0 0 4px var(--farbe-b-hell); } to { box-shadow: 0 0 0 0 transparent; } }
+.p1-eigen-grund { margin: 0; font-size: var(--s-2); color: var(--farbe-text); max-width: 22em; }
+/* Rahmen „Scheiben“ (G3): Kopf mit Anzahl und Lagerabstand, je Scheibe Zahlenstrahl mit Regler, Feld und Durchmesser */
+.p1-scheiben { width: min(100%, 680px); display: flex; flex-direction: column; gap: 8px; }
+.p1-scheiben-kopf { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.p1-lagerabstand { margin-left: auto; font-size: var(--s-1); color: var(--farbe-blass); }
+.p1-scheibe-zeile { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; }
+.p1-scheibe-zeile[data-aktiv="true"] .p1-scheibe-name { color: var(--farbe-akzent); }
+.p1-scheibe-name { font-size: var(--s-2); font-weight: 600; }
+.p1-strahl { position: relative; height: 38px; }
+.p1-strahl-bahn { position: absolute; left: 9px; right: 9px; top: 12px; height: 6px; background: var(--farbe-linie); border-radius: 3px; }
+.p1-sperre { position: absolute; top: -4px; bottom: -4px; background: repeating-linear-gradient(135deg, #b9c1c8 0 1.5px, transparent 1.5px 5px); border-radius: 2px; }
+.p1-lage-regler { position: absolute; left: 0; right: 0; top: 4px; width: 100%; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; height: 22px; cursor: pointer; }
+.p1-lage-regler::-webkit-slider-runnable-track { background: transparent; height: 22px; }
+.p1-lage-regler::-moz-range-track { background: transparent; }
+.p1-lage-regler::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: #fff; border: 2px solid var(--farbe-akzent); box-shadow: 0 1px 3px rgb(26 35 41 / 0.2); }
+.p1-lage-regler::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--farbe-akzent); }
+.p1-lage-regler:focus-visible { outline: 2px solid var(--farbe-akzent); outline-offset: 2px; border-radius: 4px; }
+.p1-strahl-zahl { position: absolute; bottom: 0; font-size: var(--s-1); color: var(--farbe-blass); font-variant-numeric: tabular-nums; }
+.p1-strahl-zahl.links { left: 4px; } .p1-strahl-zahl.rechts { right: 0; }
+.p1-lage-feld { display: inline-flex; align-items: center; gap: 4px; font-size: var(--s-2); }
+.p1-lage-zahl { width: 64px; font: var(--s-3) var(--schrift); padding: 4px 6px; border: 1px solid var(--farbe-linie); border-radius: 6px; text-align: right; }
+.p1-einheit { color: var(--farbe-blass); }
+.p1-durchmesser { font: var(--s-3) var(--schrift); padding: 4px 6px; border: 1px solid var(--farbe-linie); border-radius: 6px; background: #fff; color: var(--farbe-text); }
+@media (max-width: 560px) {
+  .p1-scheibe-zeile { grid-template-columns: 1fr auto auto; }
+  .p1-scheibe-name { grid-column: 1 / -1; }
+  .p1-strahl { grid-column: 1 / -1; }
+}
+/* „Meine Rotoren ▾“ als Klappe oben in der Bühne: schiebt das Bild nach unten, verdeckt nichts (Drehbuch: nichts überlappt) */
+.meine-klappe { align-self: stretch; margin: 0 0 14px; background: #fff; border: 1px solid var(--farbe-linie);
+  border-radius: var(--radius); box-shadow: 0 2px 8px rgb(26 35 41 / 0.08); padding: 12px 14px; }
+.meine-klappe .p1-meine { margin: 0; padding-top: 0; border-top: 0; }
+/* Rahmen „Drehzahl“ (Frage 2 C): Kurve, Schiene (wählbar Akzent 6 px, Rest hellgrau 3 px), Zahl unter dem Knopf */
+.p1-betrieb .rahmenfeld { display: flex; flex-direction: column; gap: 6px; }
+.p1-resonanz { width: 100%; height: auto; display: block; }
+.p1-res-grau { fill: #e9ecef; }
+.p1-res-flaeche { fill: rgb(168 50 31 / 0.06); }
+.p1-res-linie { fill: none; stroke: var(--farbe-warn); stroke-width: 1.5; stroke-linejoin: round; }
+.p1-res-text { font: var(--s-1) var(--schrift); fill: var(--farbe-blass); }
+.p1-res-spitze { fill: var(--farbe-warn); font-weight: 600; }
+.p1-res-jetzt { stroke: var(--farbe-akzent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.p1-betrieb .p1-regler { height: 46px; margin: 0 12px; }
+.p1-betrieb .p1-band { top: 10px; height: 6px; background: none; align-items: center; overflow: visible; }
+.p1-betrieb .p1-stufe.art-ok { height: 6px; background: var(--farbe-akzent); opacity: 1; }
+.p1-betrieb .p1-stufe.art-rot, .p1-betrieb .p1-stufe.art-grau { height: 3px; background: #ccd2d7; }
+.p1-betrieb .p1-griff { top: 3px; }
+.p1-drehzahl { position: absolute; top: 25px; transform: translateX(-50%); font: 600 var(--s-3) var(--schrift); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; }
+.p1-betrieb .p1-achse { display: flex; justify-content: space-between; height: auto; margin: -6px 0 0; }
+.p1-betrieb .p1-achse span { position: static; transform: none; }
+.p1-gueten { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.p1-guete-eigen-karte { border-style: dashed; }
+@media (max-width: 1100px) { .p1-gueten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .p1-res-text { font-size: 22px; } }

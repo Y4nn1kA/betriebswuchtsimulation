@@ -1,0 +1,82 @@
+/* Bilder phase6: Ergebnis, Auflösung, Rechenweg, Musterlösung, Unterlagen, Extrafälle */
+.p6-ergebnis { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 640px; }
+.p6-lager { border: 1px solid var(--farbe-linie); border-radius: var(--radius); padding: 10px 12px; background: #fff; min-width: 0; }
+.p6-lager h3, .p6-scheibe h3 { margin: 0 0 6px; font-size: var(--s-3); }
+.p6-zeile-titel { margin: 8px 0 4px; font-size: var(--s-1); color: var(--farbe-blass); text-transform: none; }
+.p6-paar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.p6-wert { display: flex; flex-direction: column; gap: 1px; padding: 6px 8px; border-radius: var(--radius); font-size: var(--s-1); }
+.p6-wert-zahl { font-size: var(--s-5); font-variant-numeric: tabular-nums; }
+.p6-wert-art, .p6-wert-bereich { color: var(--farbe-blass); }
+.bereich-gut { background: var(--bereich-gut); } .bereich-zulaessig { background: var(--bereich-zulaessig); }
+.bereich-eingeschraenkt { background: var(--bereich-eingeschraenkt); } .bereich-unzulaessig { background: var(--bereich-unzulaessig); }
+.p6-rest { display: grid; grid-template-columns: 52px 1fr; gap: 2px 6px; align-items: center; margin-bottom: 6px; font-size: var(--s-1); }
+.p6-rest-art { color: var(--farbe-blass); }
+.p6-rest-wert { grid-column: 2; font-variant-numeric: tabular-nums; }
+.p6-balken { width: 100%; height: 12px; display: block; overflow: visible; }
+
+.p6-aufloesung { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; width: 100%; }
+.p6-scheibe { flex: 1 1 200px; max-width: 360px; min-width: 0; }
+.p6-scheibe .rotor-vorn { width: 100%; height: auto; max-height: 340px; }
+.p6-scheibe p { margin: 2px 0; font-size: var(--s-2); }
+.p6-wahr { color: var(--farbe-wahr); } .p6-gefunden { color: var(--farbe-gefunden); }
+.p6-pfeil { stroke-width: 6; }
+.p6-pfeil.wahr { stroke: var(--farbe-wahr); } .p6-pfeil.gefunden { stroke: var(--farbe-gefunden); stroke-width: 4; }
+.spitze-wahr { fill: var(--farbe-wahr); } .spitze-gefunden { fill: var(--farbe-gefunden); }
+
+.p6-rechenweg { width: 100%; max-width: 680px; display: flex; flex-direction: column; gap: 6px; }
+.p6-rw-zeile { border: 1px solid var(--farbe-linie); border-radius: var(--radius); padding: 6px 10px; background: #fff; }
+.p6-rw-kopf { cursor: pointer; font: 600 var(--s-3) var(--schrift); display: flex; gap: 10px; align-items: baseline; width: 100%; border: 0; background: none; padding: 2px 0; text-align: left; color: var(--farbe-text); }
+.p6-rw-kopf::after { content: "▾"; margin-left: auto; color: var(--farbe-blass); }
+.p6-rw-kopf[aria-expanded="true"]::after { content: "▴"; }
+.p6-rw-kopf:focus-visible { outline: 2px solid var(--farbe-akzent); outline-offset: 2px; }
+.p6-rw-nr { color: var(--farbe-akzent); }
+.p6-rw-zeile p { margin: 4px 0 0 22px; font-size: var(--s-2); overflow-wrap: anywhere; }
+.p6-rw-zahl { font-family: var(--schrift-zahl); font-size: var(--s-1); }
+
+.p6-muster { border-collapse: collapse; width: 100%; max-width: 680px; font-size: var(--s-3); }
+.p6-muster th, .p6-muster td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--farbe-linie); vertical-align: top; }
+.p6-muster thead th { color: var(--farbe-blass); font-size: var(--s-2); }
+.p6-muster tbody th { font-weight: 500; color: var(--farbe-blass); width: 22%; }
+
+.p6-frage { margin: 0; font-size: var(--s-4); }
+.p6-skala { width: 100%; max-width: 560px; }
+.skala-gut { fill: var(--bereich-gut); } .skala-zulaessig { fill: var(--bereich-zulaessig); }
+.skala-eingeschraenkt { fill: var(--bereich-eingeschraenkt); } .skala-unzulaessig { fill: var(--bereich-unzulaessig); }
+.p6-skala-text { font: var(--s-3) var(--schrift); fill: var(--farbe-text); }
+.p6-skala-text.sensor-text { font-weight: 600; }
+.p6-marke.spur-a { fill: var(--farbe-a); } .p6-marke.spur-b { fill: var(--farbe-b); }
+.p6-haken-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 520px; }
+.p6-pruefung-titel { margin: 0; font-size: var(--s-3); align-self: flex-start; }
+.p6-haken { display: flex; gap: 10px; align-items: baseline; font-size: var(--s-3); }
+.p6-haken.ok .p6-haken-zeichen { color: var(--farbe-gut); font-weight: 700; }
+.p6-haken.nein .p6-haken-zeichen { color: var(--farbe-warn); font-weight: 700; }
+.p6-haken.nein { font-weight: 600; }
+.p6-streu { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; }
+.p6-streu-feld { margin: 0; flex: 1 1 150px; max-width: 270px; min-width: 0; }
+.p6-streu-feld figcaption { display: flex; justify-content: space-between; font-size: var(--s-1); }
+.p6-streukreis { fill: rgb(26 35 41 / 0.04); stroke: var(--farbe-blass); stroke-width: var(--strich-hilfe); stroke-dasharray: 4 3; }
+.p6-streu-pfeil { stroke-width: 1.4; opacity: 0.5; }
+@media (max-width: 760px) {
+  .p6-ergebnis { grid-template-columns: 1fr; }
+}
+.p6-muster-reihe { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.p6-muster-reihe .p6-muster { flex: 1 1 360px; }
+.p6-spieler { flex: 0 1 260px; margin: 0; }
+.p6-spieler .pfeilbild { width: 100%; }
+.p6-spieler-leiste { display: flex; align-items: center; gap: 10px; font-size: var(--s-2); }
+/* Abschluss als ein Bild (Frage 5 A) */
+.p6-abschluss { width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 12px; }
+.p6-kopfzeile { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.p6-scheiben-klein { display: flex; gap: 6px; }
+.p6-scheibe-klein { width: 64px; }
+.p6-scheibe-klein .rotor-vorn { width: 100%; height: auto; display: block; }
+.p6-scheibe-klein .rotor-vorn-titel, .p6-scheibe-klein .beschriftung, .p6-scheibe-klein .drehsinn, .p6-scheibe-klein .drehsinn-spitze, .p6-scheibe-klein .loch-nummer, .p6-scheibe-klein .bezug-dreieck { display: none; }
+.p6-pfeil-ende { fill: none; stroke-width: 5; } .p6-pfeil-ende.wahr { stroke: var(--farbe-wahr); } .p6-pfeil-ende.gefunden { stroke: var(--farbe-akzent); }
+.p6-titel { margin: 0; font-size: var(--s-6); font-weight: 700; }
+.p6-treffer { margin: 0; font-size: var(--s-4); font-variant-numeric: tabular-nums; }
+.p6-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.p6-knoepfe .knopf { padding: 12px 16px; font-size: var(--s-4); }
+.p6-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.p6-link { background: none; border: 0; padding: 6px 0; font: 500 var(--s-3) var(--schrift); color: var(--farbe-akzent); text-decoration: underline; cursor: pointer; }
+.p6-link:focus-visible { outline: 2px solid var(--farbe-akzent); outline-offset: 2px; }
+@media (max-width: 500px) { .p6-knoepfe { grid-template-columns: 1fr; } }

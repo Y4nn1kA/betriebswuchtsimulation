@@ -1,0 +1,36 @@
+/* Ausgleich berechnen (Frage 4 D) und Kontrolllauf „Ergebnis“ (Rückmeldung 15.12. nachmittags). */
+.p5-karten-reihe { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; }
+.p5-karte { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.p5-karte-bild { width: 112px; flex: none; }
+.p5-karte-bild .rotor-vorn { width: 100%; height: auto; display: block; }
+.p5-karte-bild .rotor-vorn-titel, .p5-karte-bild .beschriftung, .p5-karte-bild .drehsinn, .p5-karte-bild .drehsinn-spitze, .p5-karte-bild .loch-nummer { display: none; }
+.p5-karte-bild .soll-pfeil { stroke-dasharray: none; opacity: 1; stroke-width: 6; }
+.p5-karte-bild .soll-punkt { fill: none; stroke: var(--farbe-akzent); stroke-width: 4; r: 11px; }
+.p5-karte-text p { margin: 0; font-size: var(--s-3); font-variant-numeric: tabular-nums; }
+.p5-karte-titel { font-weight: 600; }
+.p5-karte-wert { white-space: nowrap; }
+.p5-ausgleich { color: var(--farbe-akzent); font-weight: 600; }
+.p5-heute { list-style: none; margin: 0; padding: 0; font-size: var(--s-3); font-variant-numeric: tabular-nums; align-self: stretch; }
+.p5-heute li { margin: 2px 0; }
+/* Kontrolllauf: Rahmen nebeneinander, auf schmalen Seiten untereinander; neutral gesetzt */
+.p5-rahmen { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
+.p5-rahmen > .rahmenfeld { flex: 1 1 300px; width: auto; }
+.p5-zeile { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 2px 8px; align-items: center; font-size: var(--s-2); margin: 4px 0; }
+.p5-bahn { position: relative; height: 12px; background: var(--farbe-grund); border-radius: 3px; }
+.p5-fuell { height: 100%; border-radius: 3px; }
+.p5-fuell.gut { background: var(--farbe-gut); } .p5-fuell.schlecht { background: var(--farbe-warn); }
+.p5-grenze { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--farbe-text); }
+.p5-wert { grid-column: 2; font-variant-numeric: tabular-nums; }
+.p5-name { font-weight: 600; } .p5-name.lager-a { color: var(--farbe-a); } .p5-name.lager-b { color: var(--farbe-b-text); }
+.p5-vn-liste { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: var(--s-2); }
+.p5-vn-liste li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; }
+.p5-vn-wert { font-variant-numeric: tabular-nums; }
+.p5-laeufe { margin: 0; font-size: var(--s-2); color: var(--farbe-blass); align-self: stretch; }
+.p5-abweichung { margin: 0; font-size: var(--s-3); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+/* Handy: Karten nebeneinander, Scheibe über dem Text */
+@media (max-width: 560px) {
+  .p5-karten-reihe { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+  .p5-karte { flex-direction: column; text-align: center; gap: 4px; }
+  .p5-karte-bild { width: 76px; }
+  .p5-karte-text p { font-size: var(--s-1); }
+}

@@ -1,0 +1,82 @@
+/* Rotorzeichnung: Seitenansicht und Vorderansicht. */
+.bereich-rotor { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+.rotor-seite, .rotor-vorn { display: block; width: 100%; height: auto; user-select: none; }
+/* Nur was man zieht, sperrt das Wischen; sonst lässt sich die Seite auch über den Bildern scrollen */
+.scheibe, .griff, .rotor-vorn .loch { touch-action: none; }
+.rotor-vorn { max-width: 380px; margin: 0 auto; }
+
+/* Verläufe: Farben aus den Token */
+.st-metall-hell { stop-color: var(--metall-hell); }
+.st-metall-mitte { stop-color: var(--metall-mitte); }
+.st-metall-dunkel { stop-color: var(--metall-dunkel); }
+.st-guss-hell { stop-color: var(--guss-hell); }
+.st-guss-dunkel { stop-color: var(--guss-dunkel); }
+.st-motor-hell { stop-color: var(--motor-hell); }
+.st-motor-mitte { stop-color: var(--motor-mitte); }
+.st-motor-dunkel { stop-color: var(--motor-dunkel); }
+
+.fundament { fill: var(--fundament); }
+.welle, .scheibe-koerper, .nabe, .kupplung { fill: url(#v-metall); stroke: var(--metall-dunkel); stroke-width: 0.8; }
+.guss, .guss-fuss { fill: url(#v-guss); stroke: var(--guss-dunkel); stroke-width: 0.8; }
+.lager, .antrieb { filter: url(#f-schatten); }
+.teilfuge { stroke: var(--guss-dunkel); stroke-width: 1.2; }
+.schraube { fill: var(--metall-mitte); stroke: var(--guss-dunkel); stroke-width: 0.8; }
+.motor { fill: url(#v-motor); stroke: var(--motor-dunkel); }
+.rippe { stroke: var(--motor-dunkel); stroke-width: 1.5; opacity: 0.6; }
+.kabel { fill: none; stroke: var(--kabel); stroke-width: 3; stroke-linecap: round; }
+.sensor-koerper { fill: var(--kabel); }
+.sensor-fuss { fill: var(--metall-dunkel); }
+.sensor-name { font: 600 var(--s-7) var(--schrift); }
+.sensor-a .sensor-name { fill: var(--farbe-a); }
+.sensor-b .sensor-name { fill: var(--farbe-b); }
+.reflex { fill: var(--reflex); stroke: var(--metall-dunkel); stroke-width: 0.6; }
+.strahl { stroke: var(--farbe-warn); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.beschriftung { font: var(--s-6) var(--schrift); fill: var(--farbe-blass); }
+.beschriftung.klein { font-size: var(--s-5); }
+.rotor-vorn .beschriftung { font-size: var(--s-3); }
+
+.scheibe { cursor: grab; filter: url(#f-schatten); outline: none; }
+.zieht, .zieht .scheibe { cursor: grabbing; }
+.kante { stroke: var(--metall-hell); stroke-width: 1.2; opacity: 0.7; }
+.bodenschatten { fill: #000; opacity: 0.12; }
+.ebene-name { font: 600 var(--s-7) var(--schrift); fill: var(--farbe-blass); }
+.scheibe.aktiv .scheibe-koerper { stroke: var(--farbe-akzent); stroke-width: 2.5; }
+.scheibe.aktiv .ebene-name { fill: var(--farbe-akzent); }
+.scheibe:focus-visible .scheibe-koerper { stroke: var(--farbe-akzent); stroke-width: 4; }
+.griff { cursor: ns-resize; }
+.griff-flaeche { fill: var(--farbe-flaeche); stroke: var(--farbe-akzent); stroke-width: 1.5; opacity: 0; }
+.griff-pfeil { fill: var(--farbe-akzent); opacity: 0; }
+.scheibe.aktiv .griff-flaeche, .scheibe.aktiv .griff-pfeil { opacity: 1; }
+.rastpunkt { stroke: var(--farbe-akzent); stroke-width: 2; }
+
+/* Vorderansicht */
+.vorn-rand { fill: url(#v-rand); }
+.vorn-flaeche { fill: url(#v-flaeche); }
+.vorn-nabe { fill: none; stroke: var(--metall-dunkel); stroke-width: 1; opacity: 0.6; }
+.vorn-welle { fill: var(--metall-dunkel); }
+.loch-bohrung { fill: var(--loch); stroke: var(--metall-dunkel); stroke-width: 1; }
+.loch-nummer { font: var(--s-1) var(--schrift-zahl); fill: var(--farbe-blass); }
+.bezug-dreieck { fill: var(--farbe-warn); }
+.drehsinn { fill: none; stroke: var(--farbe-blass); stroke-width: 1.5; }
+.drehsinn-spitze { fill: var(--farbe-blass); }
+
+.rotor-leiste { display: flex; align-items: center; gap: 8px; }
+.rotor-angabe { margin: 0 0 0 6px; font-size: var(--s-3); color: var(--farbe-blass); font-variant-numeric: tabular-nums; }
+.knopf-rund { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--farbe-linie); background: var(--farbe-flaeche);
+  color: var(--farbe-text); font: 600 var(--s-5) var(--schrift); line-height: 1; cursor: pointer; }
+.knopf-rund:hover:not(:disabled) { border-color: var(--farbe-akzent); color: var(--farbe-akzent); }
+.knopf-rund:focus-visible { outline: 2px solid var(--farbe-akzent); outline-offset: 2px; }
+.knopf-rund:disabled { opacity: 0.35; cursor: default; }
+/* Ziehen erkennbar (Rückmeldung 15.12. nachmittags, Regel 7) */
+.zieh-hinweis { display: none; pointer-events: none; }
+.p1-rotor:not(.p1-rotor-fest) .zieh-hinweis { display: inline; }
+.griffrille { stroke: rgb(255 255 255 / 0.75); stroke-width: 1.5; }
+.zieh-pfeil { fill: none; stroke: var(--farbe-akzent); stroke-width: 2; stroke-linecap: round; }
+.loch-frei { display: none; fill: none; stroke: var(--farbe-akzent); stroke-width: 1.5; stroke-dasharray: 3 2.5; pointer-events: none; }
+.zieht-gewicht .loch-frei { display: inline; }
+.griffpunkte { position: absolute; left: 50%; top: 4px; width: 14px; height: 6px; margin-left: -7px; pointer-events: none;
+  background: radial-gradient(circle, rgb(26 35 41 / 0.45) 1px, transparent 1.4px) 0 0 / 4.67px 3px; }
+.anstupsen { animation: anstupsen 0.9s ease-in-out 1; }
+@keyframes anstupsen { 0%, 100% { transform: translateX(0); } 35% { transform: translateX(6px); } 65% { transform: translateX(-3px); } }   /* bleibt in der Lücke von 8 px zum Nachbarn */
+@media (prefers-reduced-motion: reduce) { .anstupsen { animation: none; } }
+.gewicht { position: relative; }

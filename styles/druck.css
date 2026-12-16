@@ -1,0 +1,33 @@
+/* Druckblatt (Rechnung, Protokoll). Am Bildschirm unsichtbar; im Druck nur das Blatt. */
+.druckblatt { display: none; }
+@page { size: A4; margin: 14mm 14mm 14mm 16mm; }
+@media print {
+  /* Rest der Seite unsichtbar, aber nicht display: none, sonst fehlen der kopierten Skizze die Verläufe (url(#…)) */
+  html[data-druck] body > *:not(.druckblatt) { position: absolute !important; left: -20000px; top: 0; width: 1200px; height: 1px; overflow: hidden; visibility: hidden; }
+  html[data-druck] body { background: #fff; margin: 0; padding: 0; display: block; min-height: 0; }
+  .druckblatt { display: block; color: #000; font: 9.5pt/1.35 var(--schrift); }
+  .druckblatt h1 { font-size: 15pt; margin: 0 0 1mm; }
+  .druckblatt h2 { font-size: 10.5pt; margin: 4mm 0 1mm; break-after: avoid; }
+  /* Abschnitt im Phasenton (Regel 1): schmales Band, Farbe auch im Druck */
+  .druckblatt .druck-band { background: var(--ton); color: var(--ton-text); padding: 0.6mm 2mm; border-radius: 1mm;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .druckblatt h3 { font-size: 9.5pt; margin: 2mm 0 1mm; }
+  .druckblatt p { margin: 0 0 1mm; }
+  .druck-klein { color: #555; font-size: 8pt; }
+  .druck-formel { font-variant-numeric: tabular-nums; padding-left: 4mm; }
+  .druck-tabelle { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 1mm 0 2mm; break-inside: avoid; }
+  .druck-tabelle th, .druck-tabelle td { border-bottom: 0.3pt solid #999; padding: 0.6mm 3mm 0.6mm 0; text-align: left; }
+  .druck-tabelle th { font-weight: 600; }
+  .druck-zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .druck-skizze { width: 100%; height: auto; max-height: 48mm; }
+  .druck-bewertung { font-weight: 600; }
+  .druck-protokoll { height: 266mm; overflow: hidden; break-after: page; }
+  .druck-scheiben { display: flex; justify-content: space-between; margin: 1mm 0; }
+  .druck-scheiben svg { width: 28mm; height: 28mm; margin: 0; }
+  .druck-massen { grid-template-columns: 104mm 1fr; }
+  .druck-zeiger .pfeilbild { width: 100%; }
+  .druck-zeiger .pfeil-svg { max-height: 50mm; }
+  .druck-zeiger .pfeilbild { gap: 1mm; }
+  .druck-zeiger .pfeil-legende { font-size: 7pt; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5mm 3mm; }
+  .druck-skizze { max-height: 40mm; }
+}

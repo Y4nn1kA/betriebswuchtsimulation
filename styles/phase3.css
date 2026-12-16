@@ -1,0 +1,22 @@
+/* Phase 3 (Probelauf) und gemeinsame Werkbank. */
+.werk { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: center; align-items: flex-start; width: 100%; }
+.werk-scheibe { flex: 0 1 340px; min-width: 220px; }
+.werk-scheibe .rotor-vorn { width: 100%; height: auto; display: block; touch-action: none; }
+.werk-seite { flex: 1 1 260px; max-width: 420px; display: flex; flex-direction: column; gap: 8px; }
+.werk-vorschlag { margin: 0; font-size: var(--s-3); font-weight: 600; color: var(--farbe-akzent); }
+.werk .werk-meldung { flex-basis: 100%; min-height: 1.4em; text-align: center; }
+.loch.leuchtet .loch-fang { fill: rgb(29 91 134 / 0.14); stroke: var(--farbe-akzent); stroke-width: 1.5; }
+.p3-haken { margin: 0; font-size: var(--s-3); color: var(--farbe-gut); }
+.p3-haken[data-ok="false"] { color: var(--farbe-warn); }
+.p3-pruef { margin: 0; font-size: var(--s-3); font-weight: 600; }
+.p3-pruef.ok { color: var(--farbe-gut); }
+.p3-pruef.schwach { color: var(--farbe-warn); }
+.p3-steckt { display: flex; flex-wrap: wrap; gap: 16px 24px; justify-content: center; align-items: center; width: 100%; }
+.p3-balken { flex: 1 1 280px; max-width: 420px; display: flex; flex-direction: column; gap: 14px; }
+.p3-zeile { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 2px 8px; align-items: center; font-size: var(--s-2); }
+.p3-bahn { position: relative; height: 16px; background: var(--farbe-grund); border-radius: 3px; }
+.p3-fuell { height: 100%; border-radius: 3px; }
+.p3-fuell.gut { background: var(--farbe-gut); }
+.p3-fuell.schlecht { background: var(--farbe-alt); }
+.p3-grenze { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--farbe-text); }
+.p3-wert { grid-column: 2; font-variant-numeric: tabular-nums; color: var(--farbe-blass); }

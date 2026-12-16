@@ -1,0 +1,47 @@
+/* Phase F: rechte Leiste mit Miniaturen je Lauf, Lupe auf der Bühne, linke Leiste mit Ebenen. */
+.mini-reihe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; position: relative; z-index: 1; }
+.mini { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 72px; padding: 4px 2px; border: 1px solid var(--farbe-linie);
+  border-radius: var(--radius); background: #fff; cursor: pointer; font: var(--s-1) var(--schrift); color: var(--farbe-blass); }
+.mini:hover { border-color: var(--farbe-akzent); }
+.mini:focus-visible { outline: 2px solid var(--farbe-akzent); outline-offset: 2px; }
+.mini-svg { width: 56px; height: 56px; display: block; }
+.mini-reihe.gross .mini { width: 148px; }
+.mini-reihe.gross .mini-svg { width: 96px; height: 96px; }
+.mini-name { line-height: 1.2; text-align: center; }
+.mini-zahl { font-size: var(--s-1); font-variant-numeric: tabular-nums; color: var(--farbe-text); white-space: nowrap; }
+.mini-kreis { fill: var(--farbe-flaeche); stroke: var(--farbe-linie); stroke-width: 1; }
+.mini-achse { stroke: var(--farbe-linie); stroke-width: 0.8; }
+.mini-pfeil { stroke-width: 2.4; stroke-linecap: round; }
+.mini-pfeil.lager-a, .mini-spitze.lager-a { stroke: var(--farbe-a); fill: var(--farbe-a); }
+.mini-pfeil.lager-b, .mini-spitze.lager-b { stroke: var(--farbe-b); fill: var(--farbe-b); }
+.mini[aria-current="true"] { border-color: var(--farbe-akzent); box-shadow: inset 0 0 0 1px var(--farbe-akzent); }
+.lupe-titel { margin: 0; font-size: var(--s-4); font-weight: 600; }
+
+/* Linke Leiste: Ebenen groß mit Gewichten und Pfeil (gefunden, Soll, wahr) */
+.maschine-ebenen { display: grid; grid-template-columns: repeat(var(--anzahl, 1), minmax(0, 1fr)); gap: 8px; }
+.maschine-ebenen[data-anzahl="1"] { grid-template-columns: minmax(0, 170px); justify-content: center; }
+.ebene-karte { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border-radius: var(--radius); border: 1px solid transparent; }
+.ebene-karte.aktiv { border-color: var(--farbe-akzent); background: #fff; }
+.ebene-karte .rotor-vorn { width: 100%; height: auto; display: block; }
+.ebene-karte .loch-nummer, .ebene-karte .beschriftung, .ebene-karte .drehsinn, .ebene-karte .drehsinn-spitze { display: none; }
+.ebene-name { font-size: var(--s-2); font-weight: 600; }
+.ebene-info { font-size: var(--s-1); color: var(--farbe-blass); text-align: center; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.vorn-pfeil { stroke-width: 7; stroke-linecap: round; }
+.vorn-pfeil.art-gefunden, .vorn-pfeil-spitze.art-gefunden { stroke: var(--farbe-text); fill: var(--farbe-text); }
+.vorn-pfeil.art-soll, .vorn-pfeil-spitze.art-soll { stroke: var(--farbe-akzent); fill: var(--farbe-akzent); }
+.vorn-pfeil.art-wahr, .vorn-pfeil-spitze.art-wahr { stroke: var(--farbe-text); fill: var(--farbe-text); }
+
+/* Ebenen-Kopf auf der Bühne: Schrittanzeiger mit Haken, Rotor-Ausschnitt */
+.ebenen-kopf { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.ebenen-schritte { display: flex; gap: 6px; }
+.ebenen-schritt { font: 600 var(--s-3) var(--schrift); padding: 6px 12px; border-radius: 16px; border: 1px solid var(--farbe-linie); background: #fff;
+  color: var(--farbe-text); cursor: pointer; }
+.ebenen-schritt[aria-current="step"] { background: var(--farbe-akzent); border-color: var(--farbe-akzent); color: #fff; }
+.ebenen-schritt[data-erledigt="ja"]::before { content: "✓ "; }
+.ebenen-schritt:focus-visible { outline: 2px solid var(--farbe-akzent); outline-offset: 2px; }
+.ebenen-titel { margin: 0; font-size: var(--s-5); font-weight: 600; }
+.ebenen-rotor { width: 150px; height: auto; }
+.ebenen-rotor .scheibe-koerper { fill: var(--metall-mitte); }
+.ebenen-rotor .aktiv .scheibe-koerper { fill: var(--farbe-akzent); }
+
+.knopf-beenden { margin-left: 0; }

@@ -1,0 +1,47 @@
+/* Pfeildiagramm der Bühne. Ein Stil für alle Pfeile: 2 px, gleiche Spitze. Lager A petrol, B ocker, Wirkung im hellen Ton des Lagers, alt grau, erwartet gestrichelt. */
+.pfeilbild { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; width: min(100%, 640px); }
+/* Zwei Lager nebeneinander, gleich groß (Frage 3 A); auf dem Handy zwei kleinere nebeneinander */
+.pfeil-spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
+.pfeil-spalte { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.pfeil-kopf { margin: 0; font-size: var(--s-4); font-weight: 650; }
+.pfeil-kopf.lager-a { color: var(--farbe-a); } .pfeil-kopf.lager-b { color: var(--farbe-b-text); }
+.pfeil-haken:empty { display: none; }
+.pfeil-svg { width: 100%; max-width: 300px; height: auto; }
+.pfeil-svg .pfeil-nr { font-size: 13px; }
+.pfeil-svg .gitter-kreis { fill: none; stroke: var(--farbe-linie); stroke-width: 1; }
+.pfeil-svg .achse { stroke: var(--farbe-linie); stroke-width: 1; }
+.pfeil-svg .achsen-zahl { font: 10px var(--schrift-zahl); fill: var(--farbe-blass); }
+.zielkreis { fill: rgb(47 122 70 / 0.08); stroke: var(--farbe-ziel); stroke-width: var(--strich-hilfe); }
+.pfeil { stroke-width: var(--strich); stroke-linecap: round; }
+.pfeil.lager-a { stroke: var(--farbe-a); } .pfeil.lager-b { stroke: var(--farbe-b); }
+.pfeil-grau { stroke: var(--farbe-alt) !important; }
+.pfeil-erwartet { stroke-dasharray: 6 4; stroke-linecap: butt; }
+.pfeil-wirkung.lager-a { stroke: var(--farbe-a-hell); } .pfeil-wirkung.lager-b { stroke: var(--farbe-b-hell); }
+.spitze-a { fill: var(--farbe-a); } .spitze-b { fill: var(--farbe-b); } .spitze-grau { fill: var(--farbe-alt); } .spitze-a-hell { fill: var(--farbe-a-hell); } .spitze-b-hell { fill: var(--farbe-b-hell); }
+.spitze-akzent { fill: var(--farbe-akzent); }
+/* Ausgleich berechnen (Frage 4 D): Wirkung jedes Ausgleichs gestrichelt in Akzentblau, Rest als kurzer grauer Strich, grüner Ring im Nullpunkt */
+.pfeil-ausgleich { stroke: var(--farbe-akzent) !important; stroke-dasharray: 6 4; stroke-linecap: butt; }
+.pfeil-rest { stroke: var(--farbe-alt) !important; stroke-width: 1.5; stroke-dasharray: 2 3; }
+.null-ring { fill: none; stroke: var(--farbe-ziel); stroke-width: 2; }
+.leg-muster.leg-ausgleich.lager-a, .leg-muster.leg-ausgleich.lager-b { background: none; border: 2px dashed var(--farbe-akzent); color: var(--farbe-akzent); }
+.pfeil-punkt { opacity: 0.35; } .pfeil-punkt.lager-a { fill: var(--farbe-a); } .pfeil-punkt.lager-b { fill: var(--farbe-b); }
+.pfeil-nr { font: 600 var(--s-1) var(--schrift); fill: var(--farbe-text); }
+.pfeil-legende { list-style: none; margin: 0; padding: 0; font-size: var(--s-2); display: flex; flex-direction: column; gap: 3px; align-self: stretch; }
+.pfeil-legende li { display: flex; align-items: center; gap: 8px; }
+.leg-muster { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 18px; border-radius: 3px; color: #fff; font: 600 var(--s-1) var(--schrift); }
+.leg-muster.lager-a { background: var(--farbe-a); } .leg-muster.lager-b { background: var(--farbe-b); }
+.leg-muster.leg-grau { background: var(--farbe-alt); }
+.leg-muster.leg-wirkung.lager-a { background: var(--farbe-a-hell); color: var(--farbe-text); } .leg-muster.leg-wirkung.lager-b { background: var(--farbe-b-hell); color: var(--farbe-text); }
+.leg-muster.leg-erwartet { background: none; border: 2px dashed currentColor; color: var(--farbe-text); }
+.leg-zielkreis { background: rgb(47 122 70 / 0.08); border: 1.5px solid var(--farbe-ziel); border-radius: 50%; min-width: 18px; }
+.pfeil-hilfe:empty { display: none; }
+.pfeil-legende .hilfe-knopf { flex: none; }
+@media (max-width: 500px) {
+  .pfeil-spalten { gap: 6px; }
+  /* Schrift im Bild bleibt mindestens 11 px, obwohl jedes Bild nur etwa die halbe Breite hat */
+  .pfeil-svg .achsen-zahl { font-size: 20px; }
+  .pfeil-svg .pfeil-nr { font-size: 22px; }
+  .pfeil-haken .haken-zeile { font-size: var(--s-2); }
+  .pfeil-haken .haken-zeile { flex-wrap: nowrap; }   /* Haken bleibt vor dem Text, der Text bricht um */
+  .pfeil-haken .haken-text { white-space: normal; }
+}

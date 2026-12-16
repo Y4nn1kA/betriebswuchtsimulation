@@ -1,0 +1,41 @@
+// Texte für „Ausgleich berechnen“ (Frage 4 D) und das Bild „Ergebnis“ des Kontrolllaufs (Rückmeldung 15.12.
+// nachmittags). Wortlaut aus der Rückmeldung; ergänzt sind Mehrzahlformen und die Abweichungszeile. DE und EN.
+import { ergaenze } from './texte.js';
+
+ergaenze({
+  'p5.karten': 'Ausgleich je Scheibe', 'p5.karte': 'Ebene {e}',
+  'p5.gefunden': 'gefunden', 'p5.ausgleich': 'Ausgleich', 'p5.wert': '{g} g · {w}°',
+  'p5.punkt.beide': 'Jedes Gewicht wirkt auf beide Lager, auf das nahe stärker',
+  'p5.punkt.zugleich': 'Der Rechner sucht alle Gewichte zugleich',
+  'p5.punkt.null': 'Zusammen führen sie an beiden Lagern auf null',
+  'p5.punkt.eine': 'Eine Scheibe trifft nicht beide Lager zugleich: kleiner Rest',
+  'p5.heute': 'Lager {s} · Unwucht heute: {rest}\u00a0g·mm, erlaubt {erlaubt}\u00a0g·mm',
+  'p5.ausgang': '{s} · Ausgangsmessung', 'p5.wirkung': 'Wirkung von Ausgleich {e}', 'p5.rest': 'Rest',
+  'p5.gemessen': '{s} · gemessen', 'p5.erwartet': 'erwartet aus deinen Gewichten',
+  'p5.haken.ja': 'Ziel erreicht · {v} mm/s', 'p5.haken.nein': 'noch nicht im Ziel · {v} mm/s',
+  'p5.rahmen.rest': 'Restunwucht', 'p5.balken': '{rest} g·mm von {erlaubt} g·mm',
+  'p5.rahmen.vn': 'Vorher → nachher', 'p5.vn': '{v0} mm/s ({b0}) → {v1} mm/s ({b1})',
+  'p5.laeufe': '{a} · {n} Messläufe ({arten})', 'p5.ausgleiche.1': '1 Ausgleich', 'p5.ausgleiche.n': '1 Ausgleich + {k} Korrekturen',
+  'p5.ausgleiche.k1': '1 Ausgleich + 1 Korrektur',
+  'p5.art.ausgang': 'Ausgangsmessung', 'p5.art.probelauf': 'Probelauf', 'p5.art.kontrolllauf': 'Kontrolllauf', 'p5.art.korrekturlauf': 'Korrekturlauf',
+  'p5.art.probelauf.n': '{n} Probeläufe', 'p5.art.korrekturlauf.n': '{n} Korrekturläufe', 'p5.art.kontrolllauf.n': '{n} Kontrollläufe',
+  'p5.abweichung': 'Messung weicht von der Erwartung ab',
+}, {
+  'p5.karten': 'Correction per disc', 'p5.karte': 'Plane {e}',
+  'p5.gefunden': 'found', 'p5.ausgleich': 'correction', 'p5.wert': '{g} g · {w}°',
+  'p5.punkt.beide': 'Each weight acts on both bearings, more on the near one',
+  'p5.punkt.zugleich': 'The calculator finds all weights at once',
+  'p5.punkt.null': 'Together they bring both bearings to zero',
+  'p5.punkt.eine': 'One disc cannot hit both bearings at once: small remainder',
+  'p5.heute': 'Bearing {s} · unbalance now: {rest}\u00a0g·mm, allowed {erlaubt}\u00a0g·mm',
+  'p5.ausgang': '{s} · initial run', 'p5.wirkung': 'Effect of correction {e}', 'p5.rest': 'Remainder',
+  'p5.gemessen': '{s} · measured', 'p5.erwartet': 'expected from your weights',
+  'p5.haken.ja': 'on target · {v} mm/s', 'p5.haken.nein': 'not on target yet · {v} mm/s',
+  'p5.rahmen.rest': 'Residual unbalance', 'p5.balken': '{rest} g·mm of {erlaubt} g·mm',
+  'p5.rahmen.vn': 'Before → after', 'p5.vn': '{v0} mm/s ({b0}) → {v1} mm/s ({b1})',
+  'p5.laeufe': '{a} · {n} measuring runs ({arten})', 'p5.ausgleiche.1': '1 correction', 'p5.ausgleiche.n': '1 correction + {k} follow-ups',
+  'p5.ausgleiche.k1': '1 correction + 1 follow-up',
+  'p5.art.ausgang': 'initial run', 'p5.art.probelauf': 'trial run', 'p5.art.kontrolllauf': 'check run', 'p5.art.korrekturlauf': 'correction run',
+  'p5.art.probelauf.n': '{n} trial runs', 'p5.art.korrekturlauf.n': '{n} correction runs', 'p5.art.kontrolllauf.n': '{n} check runs',
+  'p5.abweichung': 'Measurement differs from the expectation',
+});

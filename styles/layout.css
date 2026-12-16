@@ -1,0 +1,82 @@
+/* Bildschirmaufteilung: Maschine links (300 px), Bühne Mitte, Ablauf rechts (Drehbuch Abschnitt 3). */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--schrift); color: var(--farbe-text); background: var(--farbe-grund); }
+[hidden] { display: none !important; }
+.kopf { display: flex; gap: var(--abstand); align-items: center; padding: 8px var(--abstand); border-bottom: 1px solid var(--farbe-linie); }
+.kopf-titel { flex: 1; font-weight: 600; }
+.kopf-links { display: flex; gap: 14px; font-size: var(--s-2); white-space: nowrap; }
+.kopf-links a { color: var(--farbe-blass); text-decoration: none; }
+.kopf-links a:hover { color: var(--farbe-text); text-decoration: underline; text-underline-offset: 3px; }
+.kopf-links a:focus-visible { outline: 2px solid var(--farbe-akzent); outline-offset: 2px; border-radius: 3px; }
+.kopf-sprache { display: flex; align-items: center; gap: 2px; }
+.sprache-knopf { border: 0; background: none; font: inherit; color: var(--farbe-blass); padding: 4px 6px; cursor: pointer; border-radius: 4px; }
+.sprache-knopf[aria-pressed="true"] { color: var(--farbe-text); font-weight: 600; }
+.sprache-knopf:focus-visible { outline: 2px solid var(--farbe-akzent); }
+.sprache-strich { color: var(--farbe-blass); }
+.raster { display: grid; grid-template-columns: var(--breite-maschine) minmax(0, 1fr) var(--breite-ablauf); gap: var(--abstand);
+  padding: var(--abstand); min-height: calc(100vh - 48px); align-items: start; }
+.bereich { background: var(--farbe-flaeche); border: 1px solid var(--farbe-linie); border-radius: var(--radius); box-shadow: var(--schatten); min-width: 0; }
+.leiste-auf { display: none; }
+.unsichtbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* „Simulation beenden“ im Kopf, mit Nachfrage */
+.kopf-beenden { display: inline-flex; align-items: center; gap: 6px; }
+.kopf-beenden[hidden], .kopf-frage[hidden], .kopf-knopf[hidden] { display: none; }
+.kopf-frage { display: inline-flex; align-items: center; gap: 6px; }
+.kopf-frage-text { font-size: var(--s-2); color: var(--farbe-text); }
+.kopf-knopf { font: var(--s-2) var(--schrift); color: var(--farbe-text); background: var(--farbe-flaeche); border: 1px solid var(--farbe-linie);
+  border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.kopf-knopf:hover { border-color: var(--farbe-blass); }
+.kopf-knopf:focus-visible { outline: 2px solid var(--farbe-akzent); outline-offset: 2px; }
+.kopf-ja { background: var(--farbe-akzent); border-color: var(--farbe-akzent); color: #fff; }
+.kopf-ja:hover { border-color: var(--farbe-akzent); filter: brightness(1.1); }
+.kopf-beenden .kurz { display: none; }
+
+/* Schiebeschalter */
+.schalter { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; font: inherit; color: var(--farbe-text); cursor: pointer; padding: 4px; }
+.schalter-bahn { position: relative; width: 34px; height: 20px; border-radius: 10px; background: var(--farbe-linie); transition: background 0.15s; }
+.schalter-bahn::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+.schalter[aria-checked="true"] .schalter-bahn { background: var(--farbe-akzent); }
+.schalter[aria-checked="true"] .schalter-bahn::after { transform: translateX(14px); }
+.schalter:focus-visible { outline: 2px solid var(--farbe-akzent); border-radius: 4px; }
+
+/* Knöpfe */
+.knopf { font: 500 var(--s-3) var(--schrift); padding: 8px 16px; border-radius: var(--radius); border: 1px solid var(--farbe-linie);
+  background: var(--farbe-flaeche); color: var(--farbe-text); cursor: pointer; }
+.knopf:hover:not(:disabled) { border-color: var(--farbe-akzent); color: var(--farbe-akzent); }
+.knopf:disabled { opacity: 0.45; cursor: not-allowed; }
+.knopf-haupt { background: var(--farbe-akzent); border-color: var(--farbe-akzent); color: #fff; }
+.knopf-haupt:hover:not(:disabled) { color: #fff; filter: brightness(1.1); }
+.knopf:focus-visible { outline: 2px solid var(--farbe-akzent); outline-offset: 2px; }
+.knopf-klein { font-size: var(--s-2); padding: 5px 10px; }
+.hilfe-knopf { width: 20px; height: 20px; margin-left: 4px; border-radius: 50%; border: 1px solid var(--farbe-linie); background: var(--farbe-flaeche);
+  font: 600 var(--s-1) var(--schrift); color: var(--farbe-akzent); cursor: pointer; vertical-align: 2px; padding: 0; }
+.hilfe-knopf:focus-visible { outline: 2px solid var(--farbe-akzent); }
+.hilfe-text { position: fixed; z-index: 60; margin: 0; padding: 10px 12px; font-size: var(--s-2); line-height: 1.45; color: var(--farbe-text); background: var(--farbe-karte, #fff); border: 1px solid var(--farbe-linie); border-radius: var(--radius); box-shadow: 0 4px 16px rgb(26 35 41 / 0.14); width: max-content; max-width: min(40ch, calc(100vw - 16px));
+  pointer-events: none; /* nimmt keine Klicks: ein Tipp geht durch auf das Element darunter und schließt die Box */ }
+
+/* Tablet: Maschine und Bühne nebeneinander, Ablauf darunter über die ganze Breite (Bühne bleibt ohne Scrollen sichtbar) */
+@media (max-width: 1100px) {
+  .raster { grid-template-columns: var(--breite-maschine) minmax(0, 1fr); }
+  .bereich-ablauf { grid-column: 1 / -1; order: 2; }
+}
+/* Handy: Kopf, Bühne, darunter Maschine und Ablauf als aufklappbare Leisten */
+@media (max-width: 760px) {
+  .raster { grid-template-columns: minmax(0, 1fr); padding: 8px; gap: 8px; }
+  .bereich-ablauf { order: 2; }
+  .bereich-maschine { order: 1; }
+  .kopf { flex-wrap: wrap; gap: 8px; }
+  .kopf-titel { flex-basis: 100%; font-size: var(--s-3); order: 5; }
+  .kopf-links { flex-basis: 100%; order: -1; }
+  .kopf-beenden .lang { display: none; }
+  .kopf-beenden .kurz { display: inline; }
+  .leiste-auf { display: flex; width: 100%; align-items: baseline; gap: 8px; padding: 4px 0; border: 0; background: none; font: 600 var(--s-3) var(--schrift);
+    color: var(--farbe-text); text-align: left; cursor: pointer; }
+  .leiste-auf::after { content: "▾"; margin-left: auto; color: var(--farbe-blass); }
+  .offen > .leiste-auf::after { content: "▴"; }
+  .bereich-ablauf:not(.offen) > :not(.leiste-auf) { display: none; }
+  /* Eingeklappt, aber gezeichnet: Zeichnungen auf der Bühne nutzen die Farbverläufe der Maschine mit;
+     in einem SVG mit display: none fehlen sie. */
+  .bereich-maschine:not(.offen) > :not(.leiste-auf) { position: absolute; width: 1px; height: 1px;
+    overflow: hidden; visibility: hidden; pointer-events: none; }
+}

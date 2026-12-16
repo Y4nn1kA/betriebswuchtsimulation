@@ -1,0 +1,26 @@
+/* Links „Maschine“: Rotor klein, Zustand, Definiert, Scheiben von vorn, Schwingung jetzt. */
+.bereich-maschine { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.maschine-titel { margin: 0 0 4px; font-size: var(--s-2); font-weight: 600; color: var(--farbe-blass); text-transform: uppercase; letter-spacing: 0.04em; }
+.maschine-rotor .rotor-seite { width: 100%; height: auto; display: block; pointer-events: none; }
+.maschine-rotor .griff { display: none; }
+.maschine-zustand { margin: -4px 0 0; font-size: var(--s-3); font-weight: 600; }
+.maschine-zustand.gesichert::before { content: "🔒︎ "; font-size: var(--s-1); }
+.definiert { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; margin: 0; font-size: var(--s-2); }
+.definiert dt { color: var(--farbe-blass); }
+.definiert dd { margin: 0; font-variant-numeric: tabular-nums; }
+.schwingung-balken { width: 100%; height: auto; display: block; }
+.bereich-flaeche.bereich-gut { fill: var(--bereich-gut); }
+.bereich-flaeche.bereich-zulaessig { fill: var(--bereich-zulaessig); }
+.bereich-flaeche.bereich-eingeschraenkt { fill: var(--bereich-eingeschraenkt); }
+.bereich-flaeche.bereich-unzulaessig { fill: var(--bereich-unzulaessig); }
+.balken-wert { fill: var(--farbe-a); opacity: 0.85; }
+.balken-wert[data-lager="B"] { fill: var(--farbe-b); }
+.balken-wert.blass { opacity: 0.35; }
+.balken-zahl { font: 600 var(--s-1) var(--schrift-zahl); fill: var(--farbe-text); }
+.maschine-laeufe { margin: 2px 0 0; font-size: var(--s-1); color: var(--farbe-blass); }
+@media (prefers-reduced-motion: no-preference) {
+  .maschine-rotor.laeuft .reflex { animation: blinken 0.3s steps(2) infinite; }
+}
+@keyframes blinken { 50% { opacity: 0.3; } }
+@media (max-width: 760px) { .schwingung-balken { max-width: 340px; } }
+.maschine-hilfe:empty { display: none; }
